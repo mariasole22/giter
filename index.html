@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missione: Custodi della Terra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 300px;
+        }
+        body {
+            background-color: #f0fdf4; /* Light emerald tint */
+            color: #164e63;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        }
+        .math-card {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .math-card.completed {
+            border-color: #10b981;
+            background-color: #ecfdf5;
+            transform: translateY(-5px);
+        }
+        .letter-badge {
+            position: absolute;
+            top: -5px;
+            right: 5px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #059669;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pop-in {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .feedback-tag {
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 999px;
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <!-- HEADER GIOCOSO -->
+    <header class="bg-emerald-500 text-white p-10 rounded-b-[4rem] shadow-lg mb-10 text-center border-b-8 border-emerald-600">
+        <h1 class="text-4xl md:text-5xl font-black mb-2">🌍 MISSIONE CUSTODI DELLA TERRA</h1>
+        <p class="text-lg md:text-xl font-bold opacity-90">Supera gli ostacoli e salva la natura!</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 space-y-12">
+
+        <!-- SEZIONE 1: IL DECODER -->
+        <section class="bg-white rounded-[3rem] shadow-xl p-8 border-4 border-amber-400">
+            <div class="flex items-center space-x-4 mb-6">
+                <span class="text-4xl">🧬</span>
+                <h2 class="text-2xl font-black text-emerald-700">1. C'è un messaggio da scoprire</h2>
+            </div>
+            <p class="text-slate-600 mb-8 font-bold italic">Risolvi i calcoli per scoprire a quale lettera corrispondono i numeri nel messaggio!</p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4" id="decoder-grid">
+                <!-- Operazioni Utili -->
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="L" data-ans="30">
+                    <span class="text-sm font-bold text-slate-500 mb-2">15 + 15</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="A" data-ans="4">
+                    <span class="text-sm font-bold text-slate-500 mb-2">2 x 2</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="T" data-ans="16">
+                    <span class="text-sm font-bold text-slate-500 mb-2">4 x 4</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="E" data-ans="325">
+                    <span class="text-sm font-bold text-slate-500 mb-2">125 + 200</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="R" data-ans="18">
+                    <span class="text-sm font-bold text-slate-500 mb-2">2 x 9</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="N" data-ans="12">
+                    <span class="text-sm font-bold text-slate-500 mb-2">4 x 3</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="O" data-ans="650">
+                    <span class="text-sm font-bold text-slate-500 mb-2">900 - 250</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="S" data-ans="40">
+                    <span class="text-sm font-bold text-slate-500 mb-2">4 x 10</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="C" data-ans="14">
+                    <span class="text-sm font-bold text-slate-500 mb-2">2 x 7</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="I" data-ans="8">
+                    <span class="text-sm font-bold text-slate-500 mb-2">4 x 2</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="M" data-ans="24">
+                    <span class="text-sm font-bold text-slate-500 mb-2">4 x 6</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                <div class="math-card bg-amber-50 p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center" data-letter="U" data-ans="120">
+                    <span class="text-sm font-bold text-slate-500 mb-2">240 - 120</span>
+                    <input type="number" class="decoder-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-amber-200 outline-none focus:border-amber-400">
+                </div>
+                
+                <!-- Distrattori -->
+                <div class="math-card bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 flex flex-col items-center">
+                    <span class="text-sm font-bold text-slate-400 mb-2">500 + 400</span>
+                    <input type="number" class="distractor-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-slate-100 outline-none">
+                </div>
+                <div class="math-card bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 flex flex-col items-center">
+                    <span class="text-sm font-bold text-slate-400 mb-2">4 x 9</span>
+                    <input type="number" class="distractor-input w-20 text-center text-lg font-black p-1 rounded-lg border-2 border-slate-100 outline-none">
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 2: CODICE SEGRETO -->
+        <section class="bg-white rounded-[3rem] shadow-xl p-8 border-4 border-sky-400">
+            <div class="flex items-center space-x-4 mb-6">
+                <span class="text-4xl">🔑</span>
+                <h2 class="text-2xl font-black text-sky-700">2. Il Messaggio della Terra</h2>
+            </div>
+            
+            <div class="flex flex-col items-center space-y-8">
+                <!-- LA TERRA -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="flex space-x-1">
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">30</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="L"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                    </div>
+                    <div class="flex space-x-1">
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">16</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="T"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">325</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="E"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">18</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="R"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">18</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="R"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                    </div>
+                </div>
+
+                <!-- È LA NOSTRA -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="flex flex-col items-center"><span class="text-[10px] text-white">.</span><div class="w-10 h-12 flex items-center justify-center text-xl font-black bg-slate-100 rounded-xl">È</div></div>
+                    <div class="flex space-x-1">
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">30</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="L"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                    </div>
+                    <div class="flex space-x-1">
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">12</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="N"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">650</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="O"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">40</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="S"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">16</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="T"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">18</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="R"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                    </div>
+                </div>
+
+                <!-- CASA: AMIAMOLA! -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="flex space-x-1">
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">14</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="C"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">40</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="S"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                    </div>
+                    <span class="text-2xl font-black pt-4">:</span>
+                    <div class="flex space-x-1">
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">24</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="M"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">8</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="I"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">24</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="M"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">650</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="O"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">30</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="L"></div>
+                        <div class="flex flex-col items-center"><span class="text-[10px] font-bold text-sky-400">4</span><input type="text" maxlength="1" class="crypt-input w-10 h-12 text-center text-xl font-black border-2 border-sky-200 rounded-xl outline-none uppercase" data-ans="A"></div>
+                    </div>
+                    <span class="text-2xl font-black pt-4">!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 3: SFIDA DEL RICICLO -->
+        <section class="bg-white rounded-[3rem] shadow-xl p-8 border-4 border-rose-400">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+                <div class="flex items-center space-x-4">
+                    <span class="text-4xl">🎒</span>
+                    <h2 class="text-2xl font-black text-rose-700">3. Sfide nel Bosco e in Città</h2>
+                </div>
+                <!-- Barra di progresso -->
+                <div class="bg-rose-100 h-4 w-full md:w-48 rounded-full overflow-hidden border-2 border-rose-200">
+                    <div id="progress-bar" class="bg-rose-500 h-full w-0 transition-all duration-500"></div>
+                </div>
+            </div>
+            <p class="mb-8 text-slate-600 font-bold italic">Leggi ogni storia e scrivi il risultato corretto per guadagnare Punti Eco!</p>
+
+            <div class="space-y-4" id="quiz-container">
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="16">
+                    <p class="font-bold text-rose-900 pr-4">1. Sulla spiaggia ci sono 4 gruppi di mozziconi. Ogni gruppo ne ha 4. Quanti sono in tutto?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Ottimo!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="18">
+                    <p class="font-bold text-rose-900 pr-4">2. Hai 9 scatole di cartone. In ogni scatola metti 2 giornali. Quanti giornali hai raccolto?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Super!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="8">
+                    <p class="font-bold text-rose-900 pr-4">3. C'erano 20 sacchetti nel prato. Ne hai presi 12. Quanti ne restano da raccogliere?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Bravissimo!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="400">
+                    <p class="font-bold text-rose-900 pr-4">4. Una classe raccoglie 150 kg di vetro e l'altra 250 kg. Quanti kg hanno insieme?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Grande!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="32">
+                    <p class="font-bold text-rose-900 pr-4">5. Hai 8 contenitori. In ognuno metti 4 pile esauste. Quante pile hai messo al sicuro?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Eccellente!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="105">
+                    <p class="font-bold text-rose-900 pr-4">6. Un tubo perdeva 205 litri d'acqua. Ora ne perde solo 100. Quanti litri hai risparmiato?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Evvai!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="28">
+                    <p class="font-bold text-rose-900 pr-4">7. Devi piantare 7 alberelli in 4 giardini diversi. Quanti alberi pianterai in totale?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Giusto!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="500">
+                    <p class="font-bold text-rose-900 pr-4">8. Una rete aveva 850 pesciolini intrappolati. Ne liberi 350. Quanti restano ancora?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Fatto!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="40">
+                    <p class="font-bold text-rose-900 pr-4">9. Usi 10 lampadine a basso consumo. Ognuna fa risparmiare 4 euro. Quanto risparmi?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Ottimo lavoro!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+                <div class="quiz-item p-4 bg-rose-50 rounded-2xl flex items-center justify-between border-2 border-transparent transition-all" data-ans="150">
+                    <p class="font-bold text-rose-900 pr-4">10. Hai 300 fogli di carta riciclata. Ne usi 150 per i disegni. Quanti te ne rimangono?</p>
+                    <div class="flex items-center space-x-3">
+                        <span class="feedback-msg hidden text-emerald-600 font-bold italic">Finito!</span>
+                        <input type="number" class="quiz-input w-20 h-10 text-center font-black border-2 border-rose-200 rounded-lg outline-none focus:border-rose-400">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD FINALE -->
+        <section id="result-section" class="hidden bg-white rounded-[3rem] shadow-2xl p-10 text-center border-b-8 border-emerald-500 pop-in">
+            <h2 class="text-3xl font-black text-emerald-600 mb-4">🏆 SEI UN VERO CUSTODE!</h2>
+            <p class="text-slate-600 font-bold mb-8">Guarda quanto hai aiutato il pianeta con i tuoi calcoli:</p>
+            <div class="chart-container">
+                <canvas id="ecoChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const state = { math: 0, quiz: 0, totalMath: 12, totalQuiz: 10 };
+
+        // Logica Decoder
+        document.querySelectorAll('.decoder-input').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const card = input.closest('.math-card');
+                if (e.target.value === card.dataset.ans) {
+                    input.disabled = true;
+                    card.classList.add('completed');
+                    
+                    const letterBadge = document.createElement('div');
+                    letterBadge.className = 'letter-badge';
+                    letterBadge.innerText = card.dataset.letter;
+                    card.appendChild(letterBadge);
+
+                    input.classList.remove('border-amber-200');
+                    input.classList.add('bg-emerald-50', 'text-emerald-600', 'border-emerald-400');
+                    
+                    state.math++;
+                    checkAll();
+                }
+            });
+        });
+
+        document.querySelectorAll('.distractor-input').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const card = input.closest('.math-card');
+                const val = parseInt(e.target.value);
+                const spans = card.querySelector('span').innerText;
+                let correct = false;
+                if (spans.includes('500 + 400') && val === 900) correct = true;
+                if (spans.includes('4 x 9') && val === 36) correct = true;
+
+                if (correct) {
+                    input.disabled = true;
+                    card.classList.add('opacity-40');
+                }
+            });
+        });
+
+        // Logica Crittogramma
+        document.querySelectorAll('.crypt-input').forEach(input => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.toUpperCase() === input.dataset.ans) {
+                    input.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-700');
+                    input.disabled = true;
+                    checkAll();
+                }
+            });
+        });
+
+        // Logica Quiz con Feedback
+        document.querySelectorAll('.quiz-input').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const item = input.closest('.quiz-item');
+                const feedbackMsg = item.querySelector('.feedback-msg');
+                
+                if (e.target.value === item.dataset.ans) {
+                    input.disabled = true;
+                    // Stile successo per la riga
+                    item.classList.remove('bg-rose-50');
+                    item.classList.add('bg-emerald-50', 'border-emerald-300');
+                    
+                    // Mostra messaggio feedback
+                    if (feedbackMsg) feedbackMsg.classList.remove('hidden');
+                    
+                    // Icona premio casuale
+                    const icons = ['🌿', '🌸', '🦊', '💧', '☀️'];
+                    const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+                    const iconSpan = document.createElement('span');
+                    iconSpan.innerText = randomIcon;
+                    iconSpan.className = 'text-xl ml-2 pop-in';
+                    item.querySelector('.flex').appendChild(iconSpan);
+
+                    state.quiz++;
+                    updateProgress();
+                    checkAll();
+                }
+            });
+        });
+
+        function updateProgress() {
+            const percentage = (state.quiz / state.totalQuiz) * 100;
+            document.getElementById('progress-bar').style.width = percentage + '%';
+        }
+
+        function checkAll() {
+            // Mostra sezione finale solo se tutti i quiz sono fatti
+            if (state.quiz === state.totalQuiz) {
+                document.getElementById('result-section').classList.remove('hidden');
+                // Scroll dolce verso la fine
+                setTimeout(() => {
+                    document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+                showChart();
+            }
+        }
+
+        function showChart() {
+            const ctx = document.getElementById('ecoChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Plastica Rifiutata', 'Energia Risparmiata', 'Alberi Piantati', 'Carta Riciclata'],
+                    datasets: [{
+                        label: 'Punti Natura',
+                        data: [400, 40, 28, 150],
+                        backgroundColor: ['#fb7185', '#fbbf24', '#34d399', '#60a5fa'],
+                        borderRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        tooltip: { enabled: true }
+                    },
+                    scales: {
+                        y: { beginAtZero: true, grid: { display: false } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
